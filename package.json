@@ -1,0 +1,26 @@
+{
+  "name": "postmortem",
+  "productName": "Postmortem",
+  "version": "1.0.0",
+  "description": "A personal archive and engine review for finished chess games. Not affiliated with chess.com.",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "main": "src/main/main.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "test": "node --test test/*.test.js",
+    "package:mac": "node scripts/package-mac.mjs"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "stockfish": "^19.0.2"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  }
+}

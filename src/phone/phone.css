@@ -1,0 +1,147 @@
+/* iPhone: the same screens in one column, with the tabs at the bottom. Loaded after style.css. */
+:root {
+  --tabs: 50px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+html, body { overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+body { display: flex; flex-direction: column; height: 100dvh; padding-top: var(--safe-top); font-size: 15px; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+/* Smaller text in a field makes iPhones zoom in. */
+input:not([type=checkbox], [type=radio]), select, textarea, dialog textarea { font-size: 16px; }
+button { touch-action: manipulation; }
+
+/* Tab bar */
+#view { order: 0; flex: 1; height: auto; min-height: 0; -webkit-overflow-scrolling: touch; }
+#top { order: 1; flex: none; padding: 0 0 var(--safe-bottom); overflow: visible; }
+#top nav { grid-template-columns: repeat(4, 1fr); gap: 0; margin: 0; }
+.tab { flex-direction: column; justify-content: center; gap: 2px; height: var(--tabs); padding: 4px 0 0; font-size: 11px; font-weight: 600; text-align: center; }
+.tab span { display: inline; }
+.tab.on { background: none; box-shadow: none; }
+body:has(#view[data-page=game]) { padding-bottom: var(--safe-bottom); background: var(--panel); }
+body:has(#view[data-page=game]) #top { display: none; }
+
+.page { padding: 14px 14px 24px; }
+.page-title { font-size: 24px; margin-bottom: 12px; }
+#tools { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-bottom: 14px; }
+#tools button { flex: 1; padding: 10px 8px; font-size: 14px; }
+.status { flex-basis: 100%; margin: 0; font-size: 13px; line-height: 1.4; text-align: left; }
+.status:empty { display: none; }
+.welcome { padding-top: 9vh; }
+.welcome h1 { font-size: 28px; }
+.welcome form { flex-direction: column; }
+.welcome form button { padding: 12px; }
+.banner { flex-direction: column; align-items: stretch; gap: 10px; }
+
+/* While the archive is read, until the first screen replaces it */
+.opening { display: grid; place-content: center; justify-items: center; gap: 6px; height: 100%; color: var(--soft); }
+.opening img { width: 84px; }
+
+/* Games */
+.filters { flex-wrap: nowrap; gap: 10px; margin: -4px -14px 10px; padding: 4px 14px; overflow-x: auto; scrollbar-width: none; }
+.filters::-webkit-scrollbar { display: none; }
+.filters > * { flex: none; }
+.filters input { width: 240px; }
+.pick select { padding: 7px 6px; }
+.game-row { grid-template-columns: minmax(0, 1fr) 14px 24px 52px; gap: 3px 10px; padding: 10px 12px; }
+.game-row.head, .game-row > .opening, .game-row > .num { display: none; }
+.game-row .players { grid-column: 1; grid-row: 1; }
+.game-row .points { grid-column: 2; grid-row: 1; }
+.game-row .result { grid-column: 3; grid-row: 1; }
+.game-row .score { grid-column: 4; grid-row: 1; }
+.game-row .speed { grid-column: 1; grid-row: 2; display: flex; gap: 6px; }
+.game-row .speed b { color: var(--soft); font-weight: 600; }
+.game-row .when { grid-column: 2 / -1; grid-row: 2; font-size: 12.5px; }
+.list > div:first-child { border-top: 0; }
+
+/* Board pages: one column. The panel's parts take their own places in it. */
+#view:is([data-page=game], [data-page=practice]) { overflow: hidden; }
+#view:is([data-page=game], [data-page=practice]) .page { height: 100%; padding: 0; }
+.review { display: flex; flex-direction: column; gap: 0; height: 100%; }
+.panel { display: contents; }
+.tabs { order: 0; flex: none; grid-template-columns: 46px 1fr 1fr 46px; }
+.tabs button { padding: 11px 0; }
+.back { display: grid; place-items: center; }
+.back svg { width: 24px; height: 24px; fill: var(--ink); }
+.board-side { order: 1; flex: none; align-self: center; width: min(100%, 100dvh - var(--safe-top) - var(--safe-bottom) - 305px); }
+[data-tab=report] .board-side { display: none; }
+.board-wrap { flex-direction: column; gap: 0; }
+.board-wrap .board { flex: none; width: 100%; }
+.squares { border-radius: 0; }
+.badge { right: 0; top: 0; }
+.player { height: 32px; padding-inline: 10px; font-size: 14px; }
+.player time { padding: 2px 9px; font-size: 15px; }
+.evalbar { width: 100%; height: 18px; border-radius: 0; }
+.evalbar .fill, .evalbar.flipped .fill { inset: 0 auto 0 0; width: var(--share); height: 100%; transition-property: width; }
+.evalbar span, .evalbar.flipped span { inset: 0 auto 0 6px; font-size: 11px; line-height: 18px; }
+.title { order: 2; flex: none; padding: 14px 14px 0; }
+.coach { order: 3; flex: 1 1 0; min-height: 0; align-items: flex-start; gap: 0; padding: 8px 10px; overflow-y: auto; }
+[data-tab=report] .coach { flex: none; padding: 12px 14px; }
+.avatar, .bubble::before { display: none; }
+.bubble { gap: 5px; min-height: 0; padding: 9px 12px; font-size: 14px; }
+.bubble .link { padding-block: 3px; }
+.bubble .actions button { flex: 1 0 auto; padding: 8px 9px; font-size: 13px; }
+.line { gap: 0 11px; font-size: 14px; }
+.review-state { order: 4; }
+.graph-box { order: 5; padding: 0 14px 10px; }
+[data-tab=moves] .graph-box { display: none; }
+.graph, .chart { touch-action: pan-y; }
+.scroller { padding-inline: 14px; }
+.on-report.scroller { order: 6; }
+.on-moves.scroller { order: 2; flex: none; width: 100%; padding: 0; overflow: auto hidden; background: var(--side); scrollbar-width: none; }
+.on-moves.scroller::-webkit-scrollbar { display: none; }
+.moves { display: flex; align-items: center; width: max-content; height: 36px; padding: 0 45vw 0 8px; }
+.moves > .num { padding: 0 1px 0 8px; font-size: 13px; }
+.move { gap: 4px; padding: 5px 6px; }
+.move time { display: none; }
+.move.on { box-shadow: none; }
+.panel-foot { order: 9; gap: 8px; padding: 9px 10px; }
+[data-tab=moves] .panel-foot:has(.controls) { grid-template-columns: minmax(0, 1.05fr) 2fr; align-items: center; }
+.panel-foot .big { padding: 11px 6px; font-size: 16px; }
+[data-tab=moves] .panel-foot .big { font-size: 14px; }
+.controls { gap: 5px; }
+[data-tab=report] .controls { display: none; }
+[data-tab=report] .panel-foot { grid-template-columns: 1fr; }
+[data-tab=report] .panel-foot .big { padding: 11px; font-size: 16px; }
+.counts { margin-top: 0; }
+@media (min-height: 901px) { .counts :is(th, td) { padding-block: 3px; } }
+.tools { gap: 14px 22px; margin: 18px 0 8px; font-size: 14px; }
+
+/* Practice keeps the tab bar */
+[data-page=practice] .board-side { width: min(100%, 100dvh - var(--safe-top) - var(--safe-bottom) - 300px); }
+[data-page=practice] .title { order: 0; padding: 10px 14px 8px; }
+[data-page=practice] .title h1 { font-size: 17px; }
+[data-page=practice] .panel-foot button { padding-inline: 4px; font-size: 14px; white-space: nowrap; }
+[data-page=practice] .title p { margin: 0; font-size: 12.5px; }
+
+/* Statistics and settings */
+.stats { grid-template-columns: minmax(0, 1fr); }
+.tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { padding: 12px 14px; }
+.tile strong, .pair strong { font-size: 26px; }
+.card { padding: 14px; }
+.result-row { grid-template-columns: 78px 1fr; }
+.bar-row { grid-template-columns: 98px 1fr 118px; gap: 9px; }
+.stats table { font-size: 13px; }
+.stats th, .stats td { padding: 7px 5px 7px 0; }
+.settings { gap: 12px; }
+.settings section { padding: 14px; }
+.settings form { flex-wrap: wrap; }
+.settings form input { flex: 1 1 100%; }
+.settings form button { flex: 1; padding: 11px; }
+.check { align-items: flex-start; padding: 6px 0; flex-wrap: wrap; }
+.check input { margin-top: 3px; }
+.check .faint { flex-basis: 100%; padding-left: 26px; }
+
+dialog { width: calc(100vw - 24px); max-width: none; margin-top: calc(var(--safe-top) + 12px); padding: 16px; }
+dialog textarea { height: 150px; }
+/* At the top, where it covers a title and not what is being read. */
+#toast { top: calc(var(--safe-top) + 6px); bottom: auto; translate: -50% -20px; width: max-content; max-width: calc(100vw - 32px); }
+.tip { max-width: 240px; }
+/* A finger has no hover, and the last tapped button would keep it. */
+@media (hover: none) {
+  .tab:not(.on):hover { background: none; color: var(--text); }
+  button.game-row:hover, .move:not(.on):hover { background: none; }
+  .quiet:hover:enabled, .controls button:hover { background: var(--raised); }
+  button.game-row:active, .quiet:active:enabled, .controls button:active { background: var(--raised-2); }
+}

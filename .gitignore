@@ -1,0 +1,6 @@
+node_modules/
+dist/
+out/
+iphone/web/
+iphone/starter-archive/
+iphone/build/

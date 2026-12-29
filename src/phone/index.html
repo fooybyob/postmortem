@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" class="phone">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Postmortem</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="phone.css">
+</head>
+<body>
+<header id="top"></header>
+<main id="view" tabindex="-1"><div class="opening"><img src="pieces/wN.svg" alt=""><p>Opening your games…</p></div></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dialog"></dialog>
+<script src="app.js"></script>
+</body>
+</html>
